@@ -9,7 +9,7 @@ import {
 } from "@/server/types";
 import { eq } from "drizzle-orm";
 import { type NextRequest } from "next/server";
-import getGoogleImage from "../get-google-image";
+import getBraveImage from "../get-brave-image";
 
 type BoundsResponse =
   | {
@@ -262,7 +262,7 @@ export async function GET(request: NextRequest) {
     )
       .then((response) => response.json())
       .then((data) => data as BoundsResponse),
-    getGoogleImage(queryUrl.toString(), [420, 320]),
+    getBraveImage(queryUrl.toString(), [420, 320]),
   ]);
 
   if ("error" in bounds) {

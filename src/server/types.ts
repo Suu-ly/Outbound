@@ -102,6 +102,67 @@ type BingError = {
 
 export type BingImageResponse = BingImageAnswer | BingError;
 
+type BraveImageError = {
+  type: string;
+  time: number;
+  error: {
+    id: string;
+    status: number;
+    detail?: string;
+    code:
+      | "INTERNAL"
+      | "QUOTA_LIMITED"
+      | "RATE_LIMITED"
+      | "SUBSCRIPTION_TOKEN_INVALID"
+      | "SUBSCRIPTION_NOT_FOUND"
+      | "RESOURCE_NOT_ALLOWED"
+      | "OPTION_NOT_IN_PLAN"
+      | "USAGE_LIMIT_EXCEEDED"
+      | "INVALID_URL";
+  };
+};
+
+type BraveImageAnswer = {
+  type: "images";
+  extra: {
+    might_be_offensive: boolean;
+  };
+  query: {
+    original: string;
+    altered: string;
+    spellcheck_off?: boolean;
+    show_strict_warning?: boolean;
+  };
+  results: {
+    type: "image_result";
+    title?: string;
+    url?: string;
+    source?: string;
+    page_fetched?: string;
+    thumbnail?: {
+      src?: string;
+      width?: number;
+      height?: number;
+    };
+    properties?: {
+      url?: string;
+      placeholder?: string;
+      width?: number;
+      height?: number;
+    };
+    meta_url?: {
+      scheme?: string;
+      netloc?: string;
+      hostname?: string;
+      favicon?: string;
+      path?: string;
+    };
+    confidence?: "low" | "medium" | "high";
+  }[];
+};
+
+export type BraveImageResponse = BraveImageAnswer | BraveImageError;
+
 export type ImageReturn = { image: string; thumbnail: string };
 
 export type PlacesReview = {

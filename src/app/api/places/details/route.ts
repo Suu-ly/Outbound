@@ -13,7 +13,7 @@ import {
 import { Session, User } from "better-auth";
 import { eq, sql } from "drizzle-orm";
 import { type NextRequest } from "next/server";
-import getGoogleImage from "../get-google-image";
+import getBraveImage from "../get-brave-image";
 
 type PlaceDetailsResponse =
   | Omit<PlacesResult, "nextPageToken">
@@ -178,12 +178,12 @@ export async function GET(request: NextRequest) {
 
   if ("places" in places) {
     const place = places.places[0];
-    // Fetch cover images from Bing
+    // Fetch cover images from Brave
     const queryUrl = new URLSearchParams([
       ["q", `${place.displayName.text} ${secondary}`],
     ]);
 
-    const placeCoverImage = await getGoogleImage(queryUrl.toString());
+    const placeCoverImage = await getBraveImage(queryUrl.toString());
 
     const images =
       placeCoverImage.status === "success"

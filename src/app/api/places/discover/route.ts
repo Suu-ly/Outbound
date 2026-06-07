@@ -12,7 +12,7 @@ import {
 } from "@/server/types";
 import { eq, sql } from "drizzle-orm";
 import { type NextRequest } from "next/server";
-import getGoogleImage from "../get-google-image";
+import getBraveImage from "../get-brave-image";
 
 type PlaceDiscoverResponse = PlacesResult | Record<never, never> | GoogleError;
 
@@ -180,7 +180,7 @@ export async function GET(request: NextRequest) {
       const queryUrl = new URLSearchParams([
         ["q", `${places.places[i].displayName.text} ${location}`],
       ]);
-      imageQueries.push(getGoogleImage(queryUrl.toString()));
+      imageQueries.push(getBraveImage(queryUrl.toString()));
     }
     const placeCoverImages = await Promise.all(imageQueries);
 
