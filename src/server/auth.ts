@@ -31,6 +31,9 @@ export const auth = betterAuth({
       const value = await redis.get<string>(key);
       return value;
     },
+    getAndDelete: async (key) => {
+      return await redis.getdel(key);
+    },
     set: async (key, value, ttl) => {
       // Need to stringify here as upstash redis automatically serialises JSON
       if (ttl) await redis.set(key, JSON.stringify(value), { ex: ttl });
@@ -38,6 +41,9 @@ export const auth = betterAuth({
     },
     delete: async (key) => {
       await redis.del(key);
+    },
+    increment: async (key) => {
+      return await redis.incr(key);
     },
   },
   rateLimit: {
